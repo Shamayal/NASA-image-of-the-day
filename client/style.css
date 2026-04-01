@@ -10,7 +10,8 @@ padding: 20px;
 margin: 20px 0;
 }
 
-.image-container img {
+#iotdImage {
+display: none;
 max-width: 90%;
 margin-top: 20px;
 border-radius: 10px;
