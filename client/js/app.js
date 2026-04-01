@@ -49,21 +49,22 @@ fetchBtn.addEventListener("click", async () => {
       };
 
       image.onerror = () => {
+        image.style.display = "none";
         description.textContent +=
           "\n\nThe image could not be loaded. Try opening it on NASA's website.";
-        hdLink.hred = data.url;
+        hdLink.href = data.url;
         hdLink.textContent = "View on NASA";
         hdLink.style.display = "inline-block";
       };
 
       image.src = data.url;
       image.alt = data.alt || data.title;
-      image.style.display = "block";
 
       hdLink.href = data.hdurl || data.url;
       hdLink.textContent = "View full-size image";
       hdLink.style.display = "inline-block";
-    } else if (data.media_type === "video" || data.media_type === "iframe") {
+
+    } else if (data.media_type === "video") {
       const videoUrl = data.url;
 
       video.src = videoUrl;
