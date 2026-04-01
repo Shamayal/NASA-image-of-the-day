@@ -20,6 +20,13 @@ border-radius: 10px;
   display: none;
 }
 
+#iotdIframe {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 9; 
+  border: none;
+}
+
 #hdLink {
 display: inline-block;
 margin-top: 10px;
