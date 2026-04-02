@@ -10,26 +10,26 @@ padding: 20px;
 margin: 20px 0;
 }
 
+#iotdImage,
+#iotdVideo,
+#iotdIframe,
+#hdLink {
+  display: none;
+}
+
 #iotdImage {
-display: none;
 max-width: 90%;
 margin-top: 20px;
 border-radius: 10px;
 }
 
-#iotdVideo {
-  display: none;
-}
-
 #iotdIframe {
-  display: none;
   width: 100%;
   aspect-ratio: 16 / 9; 
   border: none;
 }
 
 #hdLink {
-display: inline-block;
 margin-top: 10px;
 background: #1a73e8;
 padding: 10px;
