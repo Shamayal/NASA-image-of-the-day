@@ -6,7 +6,7 @@ text-align: center;
 padding: 20px;
 }
 
-.search-box {
+.search-container {
 margin: 20px 0;
 }
 
@@ -23,10 +23,17 @@ margin-top: 20px;
 border-radius: 10px;
 }
 
+#iotdVideo {
+  max-width: 90%;
+  margin: 20px autol
+}
+
 #iotdIframe {
   width: 100%;
+  max-width: 800px;
   aspect-ratio: 16 / 9; 
   border: none;
+  margin: 20px auto;
 }
 
 #hdLink {
