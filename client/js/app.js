@@ -9,20 +9,37 @@ const title = document.getElementById("title");
 const description = document.getElementById("description");
 const hdLink = document.getElementById("hdLink");
 
-// hide previous image or video
-function hideMedia() {
-  image.style.display = "none";
-  video.style.display = "none";
-  iframe.style.display = "none";
-  hdLink.style.display = "none";
+// Get today's date in YYYY-MM-DD format
+function getToday() {
+  const today = new Date();
 
-  // clear old media sources
-  image.onload = null;
-  image.onerror = null;
-  image.removeAttribute("src");
-  video.removeAttribute("src");
-  iframe.removeAttribute("src");
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
 }
+
+// hide previous image or video
+// function hideMedia() {
+//   image.style.display = "none";
+//   video.style.display = "none";
+//   iframe.style.display = "none";
+//   hdLink.style.display = "none";
+
+//   // clear old media sources
+//   image.onload = null;
+//   image.onerror = null;
+//   image.removeAttribute("src");
+//   video.removeAttribute("src");
+//   iframe.removeAttribute("src");
+// }
+
+// display APOD information
+// function displayAPOD(data) {
+//   title.textContent = data.title
+// }
+
 // show current day as default
 // async function loadTodaysApod() {
 //   const today = new Date().toISOString().split("T")[0];
