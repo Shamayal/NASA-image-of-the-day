@@ -20,6 +20,11 @@ function getToday() {
   return `${year}-${month}-${day}`;
 }
 
+const today = getToday();
+
+datePicker.value = today;
+datePicker.max = today;
+
 // hide previous image or video
 // function hideMedia() {
 //   image.style.display = "none";
