@@ -23,30 +23,46 @@ function getToday() {
 const today = getToday();
 
 datePicker.value = today;
+datePicker.min = "1996-01-01";
 datePicker.max = today;
 
-// hide previous image or video
-// function hideMedia() {
-//   image.style.display = "none";
-//   video.style.display = "none";
-//   iframe.style.display = "none";
-//   hdLink.style.display = "none";
+//loadApod();
 
-//   // clear old media sources
-//   image.onload = null;
-//   image.onerror = null;
-//   image.removeAttribute("src");
-//   video.removeAttribute("src");
-//   iframe.removeAttribute("src");
-// }
+console.log("Value: ", datePicker.value);
+console.log("Min: ", datePicker.min);
+console.log("Max: ", datePicker.max);
 
-// display APOD information
-// function displayAPOD(data) {
-//   title.textContent = data.title
-// }
+// Hide previous image or video
+function hideMedia() {
+  image.style.display = "none";
+  video.style.display = "none";
+  iframe.style.display = "none";
+  hdLink.style.display = "none";
+
+  // clear old media sources
+  image.onload = null;
+  image.onerror = null;
+  image.removeAttribute("src");
+  video.removeAttribute("src");
+  iframe.removeAttribute("src");
+}
 
 // show current day as default
-// async function loadTodaysApod() {
+// async function loadApod(date = "") {
+//   try {
+//     // Show loading message
+//     title.textContent = "Loading...";
+//     description.textContent = "Fetching NASA's Astronomy Picture of the Day ... ";
+
+//     // Hide previous image/video
+//     hideMedia();
+
+//     // Fetch data from the server
+//     const result = await fetchApod(date);
+
+//     // if date not found, use the first item in the array
+//     const data = Array.isArray(result) ? result.find(item => item.date === today) || result[0] : result;
+//   }
 //   const today = new Date().toISOString().split("T")[0];
 
 //   datePicker.value = today;
@@ -69,24 +85,7 @@ datePicker.max = today;
 //     title.textContent = "Error loading NASA's Astronomy Picture of the Day";
 //     description.textContent = error.message;
 //   }
-// }
-
-// fetch APOD when button is clicked
-// fetchBtn.addEventListener("click", async () => {
-//   try {
-//     const date = datePicker.value;
-
-//     // Loading message
-//     title.textContent = "Loading ...";
-//     description.textContent = "";
-
-//     // show current day as default
-
-//     // Hide old media
-//     image.style.display = "none";
-//     video.style.display = "none";
-//     hdLink.style.display = "none";
-
+//   /*
 //     // Get APOD data from our server
 //     const result = await fetchApod(date);
 
@@ -149,4 +148,22 @@ datePicker.max = today;
 //     title.textContent = "Error loading NASA's Astronomy Picture of the Day";
 //     description.textContent = error.message;
 //   }
-// });
+//     */
+// }
+
+// fetch APOD when button is clicked
+fetchBtn.addEventListener("click", async () => {
+  const selectedDate = datePicker.value;
+
+  if (!selectedDate) {
+    title.textContent = "Please select a date.";
+    return;
+  }
+
+  if (selectedDate < "1996-01-01" || selectedDate > getToday()) {
+    alert("Please select a date between January 1, 1996 and today");
+    return;
+  }
+
+  //loadApod(selectedDate);
+});
