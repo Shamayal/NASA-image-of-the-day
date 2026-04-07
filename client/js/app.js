@@ -1,5 +1,6 @@
 import { fetchApod } from "./api.js";
 
+// Get HTML elements
 const fetchBtn = document.getElementById("fetchBtn");
 const datePicker = document.getElementById("datePicker");
 const image = document.getElementById("iotdImage");
@@ -20,18 +21,6 @@ function getToday() {
   return `${year}-${month}-${day}`;
 }
 
-const today = getToday();
-
-datePicker.value = today;
-datePicker.min = "1996-01-01";
-datePicker.max = today;
-
-//loadApod();
-
-console.log("Value: ", datePicker.value);
-console.log("Min: ", datePicker.min);
-console.log("Max: ", datePicker.max);
-
 // Hide previous image or video
 function hideMedia() {
   image.style.display = "none";
@@ -47,109 +36,87 @@ function hideMedia() {
   iframe.removeAttribute("src");
 }
 
-// show current day as default
-// async function loadApod(date = "") {
-//   try {
-//     // Show loading message
-//     title.textContent = "Loading...";
-//     description.textContent = "Fetching NASA's Astronomy Picture of the Day ... ";
+// Display APOD information
+function displayApod(data) {
+  title.textContent = data.title;
+  description.textContent = data.explanation;
 
-//     // Hide previous image/video
-//     hideMedia();
+  // Display an image
+  if (data.media_type === "image") {
+    image.onload = () => {
+      image.style.display = "block";
+    };
 
-//     // Fetch data from the server
-//     const result = await fetchApod(date);
+    image.onerror = () => {
+      image.style.display = "none";
 
-//     // if date not found, use the first item in the array
-//     const data = Array.isArray(result) ? result.find(item => item.date === today) || result[0] : result;
-//   }
-//   const today = new Date().toISOString().split("T")[0];
+      description.textContent += "\n\nThe image could not be loaded. Try opening it on NASA's website.";
 
-//   datePicker.value = today;
+      hdLink.href = data.url;
+      hdLink.textContent = "View on NASA";
+      hdLink.style.display = "inline-block";
+      // move styling to css
+    };
 
-//   try {
-//     title.textContent = "Loading...";
-//     description.textContent = "";
-    
-//     const result = await fetchApod();
+    image.src = data.url;
+    image.alt = data.alt || data.title;
 
-//     const data = Array.isArray(result) ? result.find(item => item.date === today) || result[0] : result;
+    hdLink.href = data.hdurl || data.url;
+    hdLink.textContent = "View full-size image";
+    hdLink.style.display = "inline-block";
 
-//     if (!date) {
-//       throw new Error("No APOD data found for today.");
-//     }
+    // Display a video
+    } else if (data.media_type === "video") {
+      iframe.src = data.url;
+      iframe.style.display = "block";
 
-//     displayApod(data);
-//   } catch (error) {
-//     console.error("Error loading today's APOD:", error);
-//     title.textContent = "Error loading NASA's Astronomy Picture of the Day";
-//     description.textContent = error.message;
-//   }
-//   /*
-//     // Get APOD data from our server
-//     const result = await fetchApod(date);
+      hdLink.href = data.permalink || data.url;
+      hdLink.textContent = "Watch on NASA";
+      hdLink.style.display = "inline-block";
 
-//     const data = Array.isArray(result)
-//       ? result.find((item) => item.date === date)
-//       : result;
+    } else {
+      description.textContent += "\n\nNo supported image or video is available.";
+    }
+}
 
-//     if (!data) {
-//       throw new Error("No APOD data found for the selected date.");
-//     }
+const today = getToday();
 
-//     // Display title and explanation
-//     title.textContent = data.title;
-//     description.textContent = data.explanation;
+datePicker.value = today;
+datePicker.min = "1996-01-01";
+datePicker.max = today;
 
-//     // Display image or video
-//     if (data.media_type === "image") {
-//       image.onload = () => {
-//         image.style.display = "block";
-//       };
-
-//       image.onerror = () => {
-//         image.style.display = "none";
-//         description.textContent +=
-//           "\n\nThe image could not be loaded. Try opening it on NASA's website.";
-//         hdLink.href = data.url;
-//         hdLink.textContent = "View on NASA";
-//         hdLink.style.display = "inline-block";
-//       };
-
-//       image.src = data.url;
-//       image.alt = data.alt || data.title;
-
-//       hdLink.href = data.hdurl || data.url;
-//       hdLink.textContent = "View full-size image";
-//       hdLink.style.display = "inline-block";
-
-//     } else if (data.media_type === "video") {
-//       const videoUrl = data.url;
-
-//       // YouTube and other embedded videos
-//       if (videoUrl.includes("youtube.com") ||
-//           videoUrl.includes("youtu.be") ||
-//           videoUrl.includes("vimeo.com")) {
-            
-//             iframe.src = videoUrl;
-//             iframe.style.display = "block";
+loadApod();
 
 
-//             hdLink.href = data.permalink || data.url;
-//             hdLink.textContent = "Watch on NASA";
-//             hdLink.style.display = "inline-block";
-//       } else {
-//         description.textContent +=
-//         "\n\nNo supported image or video is available.";
-//     }
-//   } catch (error) {
-//     console.error("Error fetching APOD:", error);
 
-//     title.textContent = "Error loading NASA's Astronomy Picture of the Day";
-//     description.textContent = error.message;
-//   }
-//     */
-// }
+async function loadApod(date = "") {
+  try {
+    // Show loading message
+    title.textContent = "Loading...";
+    description.textContent = "Fetching NASA's Astronomy Picture of the Day ... ";
+
+    // Hide previous image/video
+    hideMedia();
+
+    // Fetch data from the server
+    const result = await fetchApod(date);
+
+    // if date not found, use the first item in the array
+    const data = Array.isArray(result) ? result.find(item => item.date === today) || result[0] : result;
+
+    if (!data) {
+      throw new Error("No APOD data found.");
+    }
+
+    // Display result
+    displayApod(data);
+  } catch (error) {
+    console.error("Error fetching APOD: ", error);
+
+    title.textContent = "Error loading NASA's Astronomy Picture of the Day";
+    description.textContent = error.message;
+  }
+}
 
 // fetch APOD when button is clicked
 fetchBtn.addEventListener("click", async () => {
@@ -165,5 +132,5 @@ fetchBtn.addEventListener("click", async () => {
     return;
   }
 
-  //loadApod(selectedDate);
+  loadApod(selectedDate);
 });
