@@ -79,16 +79,6 @@ function displayApod(data) {
     }
 }
 
-const today = getToday();
-
-datePicker.value = today;
-datePicker.min = "1996-01-01";
-datePicker.max = today;
-
-loadApod();
-
-
-
 async function loadApod(date = "") {
   try {
     // Show loading message
@@ -118,17 +108,32 @@ async function loadApod(date = "") {
   }
 }
 
+// Set today's date as the default
+const today = getToday();
+
+datePicker.value = today;
+datePicker.min = "1996-01-01";
+datePicker.max = today;
+
+// Load today's APOD when the page opens
+loadApod();
+
 // fetch APOD when button is clicked
 fetchBtn.addEventListener("click", async () => {
   const selectedDate = datePicker.value;
 
   if (!selectedDate) {
     title.textContent = "Please select a date.";
+    description.textContent = "";
+    hideMedia();
     return;
   }
 
   if (selectedDate < "1996-01-01" || selectedDate > getToday()) {
     alert("Please select a date between January 1, 1996 and today");
+    title.textContent = "Invalid date";
+    description.textContent = "Please select today or an earlier date.";
+    hideMedia();
     return;
   }
 
