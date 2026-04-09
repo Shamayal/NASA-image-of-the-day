@@ -48,8 +48,7 @@ function displayApod(data) {
     };
 
     image.onerror = () => {
-      image.style.display = "none";
-
+      // image.style.display = "none";
       description.textContent += "\n\nThe image could not be loaded. Try opening it on NASA's website.";
 
       hdLink.href = data.url;
@@ -58,7 +57,7 @@ function displayApod(data) {
       // move styling to css
     };
 
-    image.src = data.url;
+    image.src = data.hdurl;
     image.alt = data.alt || data.title;
 
     hdLink.href = data.hdurl || data.url;
@@ -105,6 +104,8 @@ async function loadApod(date = "") {
 
     title.textContent = "Error loading NASA's Astronomy Picture of the Day";
     description.textContent = error.message;
+    
+    hideMedia();
   }
 }
 
