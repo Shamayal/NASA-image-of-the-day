@@ -39,7 +39,7 @@ function hideMedia() {
 // Display APOD information
 function displayApod(data) {
   title.textContent = data.title;
-  description.textContent = data.explanation;
+  description.innerHTML = data.explanation;
 
   // Display an image
   if (data.media_type === "image") {
