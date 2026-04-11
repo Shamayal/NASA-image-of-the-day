@@ -1,13 +1,56 @@
 body {
 font-family: Arial, sans-serif;
-background: #0b0e2e;
-color: #fff;
+/* background: #0b0e2e; */
+/* color: #fff; */
 text-align: center;
 padding: 20px;
 }
 
 .search-container {
-margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.search-container label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#datePicker {
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#datePicker:focus {
+  outline: none;
+  border-color: #1769aa;
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.15);
+}
+
+#fetchBtn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1769aa;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#fetchBtn:hover {
+  background-color: #10548b;
 }
 
 #iotdImage,
@@ -18,8 +61,9 @@ margin: 20px 0;
 }
 
 #iotdImage {
-max-width: 90%;
-margin-top: 20px;
+max-width: 50%;
+height: auto;
+margin: 20px auto;
 border-radius: 10px;
 }
 
@@ -43,4 +87,11 @@ padding: 10px;
 border-radius: 6px;
 color: white;
 text-decoration: none;
+}
+
+#description {
+  max-width: 900px;
+  margin: 20px auto;
+  line-height: 1.6;
+  text-align: left;
 }
