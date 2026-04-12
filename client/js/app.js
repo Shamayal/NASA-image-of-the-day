@@ -91,10 +91,10 @@ async function loadApod(date = "") {
     const result = await fetchApod(date);
 
     // if date not found, use the first item in the array
-    const data = Array.isArray(result) ? result.find(item => item.date === today) || result[0] : result;
+    const data = Array.isArray(result) ? result.find((item) => item.date === date) : result;
 
     if (!data) {
-      throw new Error("No APOD data found.");
+      throw new Error("No APOD data found for the selected date.");
     }
 
     // Display result
