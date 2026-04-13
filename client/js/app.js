@@ -117,7 +117,7 @@ datePicker.min = "1996-01-01";
 datePicker.max = today;
 
 // Load today's APOD when the page opens
-loadApod();
+loadApod(today);
 
 // fetch APOD when button is clicked
 fetchBtn.addEventListener("click", async () => {
