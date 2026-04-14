@@ -8,7 +8,7 @@
     <script type="module" src="./js/app.js"></script>
   </head>
   <body>
-    <h1>NASA</h1>
+    <h1>NASA's Astronomy Picture of the Day</h1>
     <div class="search-container">
       <label for="datePicker">Select a date:</label>
       <input type="date" id="datePicker" />
@@ -16,13 +16,13 @@
     </div>
 
     <div class="image-container">
+      <h2 id="title"></h2>
       <img id="iotdImage" src="" alt="NASA Image of the Day" />
 
       <video id="iotdVideo" controls></video>
 
       <iframe id="iotdIframe" title="NASA APOD Video" allowfullscreen> </iframe>
 
-      <h2 id="title"></h2>
       <p id="description"></p>
 
       <a id="hdLink" href="" target="_blank" rel="noopener noreferrer" download> Download HD Image </a>
